@@ -1,0 +1,95 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f4f0; /* Um cinza esverdeado bem leve */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container do Simulador */
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: #2d5a27; /* Verde escuro floresta */
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* Área dos Controles */
+.control-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+/* Estilização dos Sliders (Barras) */
+input[type=range] {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #4CAF50; /* Cor do controle em navegadores modernos */
+}
+
+.value-display {
+    float: right;
+    font-weight: normal;
+    color: #2d5a27;
+}
+
+/* Painel de Status */
+#status-panel {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    transition: all 0.3s ease;
+}
+
+#status-text {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+/* Visual da Planta (Simbolismo) */
+.planta-preview {
+    font-size: 50px;
+    margin-bottom: 20px;
+    transition: transform 0.5s ease;
+}
+
+/* Rodapé */
+footer {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    color: #999;
+}
