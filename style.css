@@ -1,95 +1,91 @@
 /* Configurações Gerais */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
 body {
-    background-color: #f0f4f0; /* Um cinza esverdeado bem leve */
-    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f8e9; /* Verde bem claro, quase branco */
+    color: #1b5e20; /* Verde escuro para leitura */
+    margin: 0;
+    padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
 }
 
-/* Container do Simulador */
 .container {
-    background-color: #ffffff;
+    max-width: 650px;
+    width: 100%;
+    background: #ffffff;
     padding: 30px;
     border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
 }
 
 h1 {
-    color: #2d5a27; /* Verde escuro floresta */
-    margin-bottom: 10px;
-    font-size: 1.5rem;
-}
-
-.subtitle {
-    color: #666;
-    font-size: 0.9rem;
-    margin-bottom: 30px;
-}
-
-/* Área dos Controles */
-.control-group {
-    margin-bottom: 25px;
-    text-align: left;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #444;
-}
-
-/* Estilização dos Sliders (Barras) */
-input[type=range] {
-    width: 100%;
-    cursor: pointer;
-    accent-color: #4CAF50; /* Cor do controle em navegadores modernos */
-}
-
-.value-display {
-    float: right;
-    font-weight: normal;
-    color: #2d5a27;
-}
-
-/* Painel de Status */
-#status-panel {
-    margin-top: 30px;
-    padding: 20px;
-    border-radius: 12px;
-    background-color: #e8f5e9;
-    border: 1px solid #c8e6c9;
-    transition: all 0.3s ease;
-}
-
-#status-text {
-    font-weight: 600;
+    font-size: 24px;
+    margin-bottom: 5px;
     color: #2e7d32;
 }
 
-/* Visual da Planta (Simbolismo) */
-.planta-preview {
-    font-size: 50px;
-    margin-bottom: 20px;
-    transition: transform 0.5s ease;
+.subtitulo {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
 }
 
-/* Rodapé */
-footer {
-    margin-top: 20px;
-    font-size: 0.75rem;
-    color: #999;
+/* Painel de Controles */
+.controle {
+    margin-bottom: 25px;
+    text-align: left;
+    background: #f9fbf9;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+}
+
+label {
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.valor-parametro {
+    color: #2e7d32;
+    background: #e8f5e9;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #4caf50; /* Muda a cor da bolinha do slider */
+    cursor: pointer;
+}
+
+/* Painel da Estufa (Visual) */
+#estufa {
+    width: 100%;
+    height: 150px;
+    margin: 25px 0;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+}
+
+/* Caixa de Mensagem / Feedback */
+#mensagem-sustentavel {
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    transition: all 0.4s ease;
 }

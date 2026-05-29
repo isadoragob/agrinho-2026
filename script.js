@@ -1,73 +1,61 @@
-// Selecionando os elementos da interface
-const tempSlider = document.getElementById('tempSlider');
-const umidArSlider = document.getElementById('umidArSlider');
-const umidSoloSlider = document.getElementById('umidSoloSlider');
+function simular() {
+    // 1. Pegando os valores que o usuário selecionou nos sliders
+    const temp = parseInt(document.getElementById('temp').value);
+    const umidAr = parseInt(document.getElementById('umidAr').value);
+    const umidSolo = parseInt(document.getElementById('umidSolo').value);
 
-const tempValor = document.getElementById('tempValor');
-const umidArValor = document.getElementById('umidArValor');
-const umidSoloValor = document.getElementById('umidSoloValor');
+    // 2. Atualizando os números na tela em tempo real
+    document.getElementById('valTemp').innerText = temp + "°C";
+    document.getElementById('valUmidAr').innerText = umidAr + "%";
+    document.getElementById('valUmidSolo').innerText = umidSolo + "%";
 
-const statusTexto = document.getElementById('statusTexto');
-const plantaEmoji = document.getElementById('plantaEmoji');
+    // 3. Selecionando os elementos visuais para modificá-los
+    const estufa = document.getElementById('estufa');
+    const msg = document.getElementById('mensagem-sustentavel');
 
-// Função principal de atualização
-function atualizarSimulador() {
-    // 1. Pega os valores atuais dos inputs
-    let t = parseFloat(tempSlider.value);
-    let ua = parseFloat(umidArSlider.value);
-    let us = parseFloat(umidSoloSlider.value);
-
-    // 2. Atualiza os números na tela
-    tempValor.innerText = t + "°C";
-    umidArValor.innerText = ua + "%";
-    umidSoloValor.innerText = us + "%";
-
-    // 3. Lógica de Equilíbrio (Sustentabilidade e Produção)
-    let mensagem = "";
-    let saude = "boa"; // boa, alerta, critica
-
-    // Regras de negócio para a Soja
-    if (t > 35 || t < 10 || us < 30) {
-        mensagem = "Condições Críticas! A planta está morrendo. Verifique o solo e a temperatura.";
-        saude = "critica";
-        plantaEmoji.innerText = "🥀";
-    } 
-    else if (t >= 20 && t <= 30 && us >= 60 && us <= 80) {
-        mensagem = "Equilíbrio Perfeito! Produção forte e uso sustentável de recursos. 🌱✨";
-        saude = "boa";
-        plantaEmoji.innerText = "🌿";
-    } 
-    else {
-        mensagem = "Atenção: Condições fora do ideal. O crescimento será lento.";
-        saude = "alerta";
-        plantaEmoji.innerText = "🍃";
-    }
-
-    // 4. Aplicar feedback visual no texto
-    statusTexto.innerText = mensagem;
-    aplicarEstilo(saude);
-}
-
-function aplicarEstilo(estado) {
-    statusTexto.style.padding = "10px";
-    statusTexto.style.borderRadius = "5px";
+    // 4. Lógica de Cruzamento de Dados (Regras de Sustentabilidade e Produção)
     
-    if (estado === "boa") {
-        statusTexto.style.backgroundColor = "#d4edda";
-        statusTexto.style.color = "#155724";
-    } else if (estado === "alerta") {
-        statusTexto.style.backgroundColor = "#fff3cd";
-        statusTexto.style.color = "#856404";
-    } else {
-        statusTexto.style.backgroundColor = "#f8d7da";
-        statusTexto.style.color = "#721c24";
+    // Condição 1: Extremo Calor ou Seca (Grave)
+    if (temp > 35 || umidSolo < 30) {
+        estufa.style.backgroundColor = "#ffebee"; // Vermelho suave
+        estufa.style.color = "#c62828";
+        estufa.innerText = "🍂 Estresse Hídrico / Térmico";
+        
+        msg.style.backgroundColor = "#ffebee";
+        msg.style.color = "#c62828";
+        msg.innerText = "ALERTA SINDICAL: A combinação de calor excessivo ou solo seco está murchando a soja. É necessário acionar a irrigação automatizada de precisão para salvar a safra sem desperdiçar água.";
+    } 
+    
+    // Condição 2: Excesso de água (Encharcamento)
+    else if (umidSolo > 80) {
+        estufa.style.backgroundColor = "#e3f2fd"; // Azul suave
+        estufa.style.color = "#1565c0";
+        estufa.innerText = "🌧️ Solo Encharcado";
+        
+        msg.style.backgroundColor = "#e3f2fd";
+        msg.style.color = "#1565c0";
+        msg.innerText = "DESPERDÍCIO DE RECURSOS: Muita água no solo apodrece as raízes da soja e gasta energia elétrica desnecessária com bombas d'água. Reduza a irrigação.";
+    } 
+    
+    // Condição 3: Muito Frio ou Umidade do Ar errada (Crescimento lento)
+    else if (temp < 18 || umidAr < 40) {
+        estufa.style.backgroundColor = "#fffde7"; // Amarelo suave
+        estufa.style.color = "#f57f17";
+        estufa.innerText = "🐢 Crescimento Desacelerado";
+        
+        msg.style.backgroundColor = "#fffde7";
+        msg.style.color = "#f57f17";
+        msg.innerText = "ATENÇÃO: A soja se desenvolve melhor em climas tropicais. Baixas temperaturas ou ar muito seco reduzem o ritmo da fotossíntese. Monitore o fechamento das cortinas da estufa.";
+    } 
+    
+    // Condição 4: Equilíbrio Perfeito (Sustentável)
+    else {
+        estufa.style.backgroundColor = "#e8f5e9"; // Verde suave
+        estufa.style.color = "#2e7d32";
+        estufa.innerText = "🌱 Safra Forte e Sustentável";
+        
+        msg.style.backgroundColor = "#d4edda";
+        msg.style.color = "#155724";
+        msg.innerText = "PARABÉNS! Clima em perfeito equilíbrio. Uso otimizado de recursos hídricos e controle térmico eficiente. Isso reflete o Agro Forte: produzir o máximo poupando o meio ambiente.";
     }
 }
-
-// Ouvir as mudanças nos sliders
-tempSlider.addEventListener('input', atualizarSimulador);
-umidArSlider.addEventListener('input', atualizarSimulador);
-umidSoloSlider.addEventListener('input', atualizarSimulador);
-
-// Iniciar o simulador com os valores padrão
-atualizarSimulador();

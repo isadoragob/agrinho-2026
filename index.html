@@ -1,87 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Estufa de Soja - Agrinho 2026</title>
-    <style>
-        :root {
-            --verde-agro: #2e7d32;
-            --azul-sustentavel: #0288d1;
-            --fundo: #f1f8e9;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--fundo);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            width: 400px;
-            text-align: center;
-        }
-
-        h1 { color: var(--verde-agro); margin-bottom: 0.5rem; }
-        p { color: #666; font-size: 0.9rem; }
-
-        .control-group {
-            margin: 20px 0;
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #333;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            cursor: pointer;
-        }
-
-        .display-value {
-            float: right;
-            color: var(--verde-agro);
-            font-weight: bold;
-        }
-
-        #planta-preview {
-            font-size: 80px;
-            margin: 20px 0;
-            transition: all 0.5s ease;
-        }
-
-        #status-box {
-            padding: 15px;
-            border-radius: 8px;
-            background: #eee;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-
-        .ideal { background-color: #c8e6c9 !important; color: #2e7d32; }
-        .alerta { background-color: #ffecb3 !important; color: #ffa000; }
-        .perigo { background-color: #ffcdd2 !important; color: #c62828; }
-    </style>
+    <title>Simulador Agrinho 2026</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-    <h1>Agrinho 2026</h1>
-    <p>Agro Forte, Futuro Sustentável: Controle sua Estufa</p>
+    <h1>Simulador de Estufa de Soja</h1>
+    <div class="subtitulo">Agrinho 2026: Agro Forte, Futuro Sustentável</div>
 
-    <div id="planta-preview">🌱</div>
+    <div class="controle">
+        <label>Temperatura: <span id="valTemp" class="valor-parametro">25°C</span></label>
+        <input type="range" id="temp" min="10" max="45" value="25" oninput="simular()">
+    </div>
 
-    <div class="control-group">
-        <label>Temperatura da Estufa:
+    <div class="controle">
+        <label>Umidade do Ar: <span id="valUmidAr" class="valor-parametro">70%</span></label>
+        <input type="range" id="umidAr" min="20" max="100" value="70" oninput="simular()">
+    </div>
+
+    <div class="controle">
+        <label>Umidade do Solo: <span id="valUmidSolo" class="valor-parametro">60%</span></label>
+        <input type="range" id="umidSolo" min="10" max="100" value="60" oninput="simular()">
+    </div>
+
+    <div id="estufa" style="background-color: #e8f5e9; color: #2e7d32;">
+        🌱 Safra Forte e Sustentável
+    </div>
+
+    <div id="mensagem-sustentavel" style="background-color: #d4edda; color: #155724;">
+        PARABÉNS! Clima em perfeito equilíbrio. Uso otimizado de recursos hídricos e controle térmico eficiente. Isso reflete o Agro Forte: produzir o máximo poupando o meio ambiente.
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
